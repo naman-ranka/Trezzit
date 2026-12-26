@@ -72,5 +72,8 @@ Propose wording, don't ship it. What the site says now rests on this:
   badges. The QR code is a committed picture of `https://trezzit.com/app`.
 - Reserve a demo's height: a late font or a loading demo must not move the
   page. Update `lastmod` in `sitemap.xml` when a page's content changes.
-- `scripts/optimize_images.py`, `input.css`, the Tailwind and PostCSS configs
-  and `assets/.well-known/` do nothing. Don't build on them.
+- No page uses `scripts/optimize_images.py`, `input.css`, the Tailwind and
+  PostCSS configs or `assets/.well-known/`, but Vercel's build needs
+  `input.css` and the configs. Don't build on them; removing any is the
+  owner's call.
+- Keep the `/s/:token` redirect in `vercel.json`: shared bill links may use it.
