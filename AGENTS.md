@@ -69,7 +69,8 @@ Propose wording, don't ship it. What the site says now rests on this:
   and the app.
 - `<html data-os>` is set before first paint, and `/app` sends a phone to its
   store; with JavaScript off every page still shows the web button and both
-  badges. The QR code is a committed picture of `https://trezzit.com/app`.
+  badges. Opened from the app (`?in-app=1`, remembered for the tab), a page
+  never shows a store offer. The QR code is a committed picture of `https://trezzit.com/app`.
 - Reserve a demo's height: a late font or a loading demo must not move the
   page. Update `lastmod` in `sitemap.xml` when a page's content changes.
 - No page uses `scripts/optimize_images.py`, `input.css`, the Tailwind and
