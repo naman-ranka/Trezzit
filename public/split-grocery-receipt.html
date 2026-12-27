@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+  document.documentElement.classList.add('js');
+</script>
+<script>
+  // Get the app: which store this device has. site.css shows the matching buttons; without JavaScript every page shows both badges.
+  (function (d, n) { var u = n.userAgent || '', os = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && n.maxTouchPoints > 1) ? 'ios' : /Android/.test(u) ? 'android' : 'desktop'; try { if (/[?&]in-app=1(&|$)/.test(location.search)) sessionStorage.setItem('trezzit-in-app', '1'); if (sessionStorage.getItem('trezzit-in-app') === '1') os = 'app'; } catch (e) {} d.setAttribute('data-os', os); })(document.documentElement, navigator);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to split a grocery receipt with roommates | Trezzit</title>
+<meta name="description" content="Shared food goes evenly, your own food stays yours, and tax follows the items that were taxed. A $100 receipt, worked out for four.">
+<link rel="canonical" href="https://trezzit.com/split-grocery-receipt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trezzit">
+<meta property="og:url" content="https://trezzit.com/split-grocery-receipt">
+<meta property="og:title" content="How to split a grocery receipt with roommates">
+<meta property="og:description" content="Shared food goes evenly, your own food stays yours, and tax follows the items that were taxed. A $100 receipt, worked out for four.">
+<meta property="og:image" content="https://trezzit.com/assets/og/split-grocery-receipt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A $100.00 grocery receipt split by item for four roommates: You $30.00, Maya $30.00, Jordan $20.00, Sam $20.00.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to split a grocery receipt with roommates">
+<meta name="twitter:description" content="Shared food goes evenly, your own food stays yours, and tax follows the items that were taxed. A $100 receipt, worked out for four.">
+<meta name="twitter:image" content="https://trezzit.com/assets/og/split-grocery-receipt.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151517" media="(prefers-color-scheme: dark)">
+<script>
+  // Dark theme: a choice stored by the nav toggle beats the OS setting. Set before first paint, so no flash.
+  (function (d) { var t; try { t = localStorage.getItem('trezzit-theme'); } catch (e) {} if (t !== 'dark' && t !== 'light') return; d.setAttribute('data-theme', t); var m = document.querySelectorAll('meta[name="theme-color"]'); for (var i = 0; i < m.length; i++) m[i].setAttribute('content', t === 'dark' ? '#151517' : '#ffffff'); })(document.documentElement);
+</script>
+<link rel="icon" href="/assets/_kit/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/_kit/brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/_kit/brand/apple-touch-icon.png">
+<link rel="preload" href="/assets/_kit/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/_kit/tokens.css">
+<link rel="stylesheet" href="/assets/e/css/c.css">
+<link rel="stylesheet" href="/assets/e/css/demo-grid.css">
+<link rel="stylesheet" href="/assets/e/css/site.css">
+<link rel="modulepreload" href="/assets/e/js/util.js">
+<link rel="modulepreload" href="/assets/e/js/page.js">
+<link rel="modulepreload" href="/assets/e/js/data.js">
+<link rel="modulepreload" href="/assets/e/js/grid-demo.js">
+<link rel="modulepreload" href="/assets/_kit/split-engine.js">
+<link rel="modulepreload" href="/assets/_kit/scan-client.js">
+<link rel="modulepreload" href="/assets/_kit/receipts.js">
+<script type="module" src="/assets/e/js/split-grocery-receipt.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trezzit",
+          "item": "https://trezzit.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Roommates",
+          "item": "https://trezzit.com/roommates"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Split a grocery receipt",
+          "item": "https://trezzit.com/split-grocery-receipt"
+        }
+      ],
+      "@id": "https://trezzit.com/split-grocery-receipt#breadcrumb"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why not split it evenly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can, but on this receipt that charges Jordan and Sam $5.00 extra each, for food you and Maya ate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who pays the sales tax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whoever shares the taxed item: here only the towels were taxed, so everyone pays a quarter of the $2.37."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an account to split one receipt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Scan it, tap who had what and send one link."
+          }
+        }
+      ],
+      "@id": "https://trezzit.com/split-grocery-receipt#faq"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Trezzit home"><img src="/assets/_kit/brand/trezzit-mark.svg" alt="" width="26" height="26"><span>Trezzit</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/split">Split a bill</a>
+      <a href="/mcp">With AI</a>
+    </nav>
+    <div class="nav-cta">
+      <button type="button" class="theme-tg" data-theme-toggle aria-label="Dark theme" aria-pressed="false"><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.6A6.6 6.6 0 0 1 7.4 3.8a6.6 6.6 0 1 0 8.8 8.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M4.5 15.5l1.4-1.4M14.1 5.9l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <a class="nav-login" href="https://app.trezzit.com/login">Log in</a>
+      <a class="c-btn c-btn-sm c-btn-primary ga-desk" href="https://app.trezzit.com/signup">Sign up</a><a class="c-btn c-btn-sm c-btn-primary ga-phone" href="/app" data-get-app="nav">Get the app</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="pg pg-uc pg-gr">
+
+<section class="pg-hero" aria-labelledby="pg-t">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Trezzit</a></li><li><a href="/roommates">Roommates</a></li><li><span aria-current="page">Split a grocery receipt</span></li></ol></nav>
+    <h1 id="pg-t">Split a grocery receipt by&nbsp;item.</h1>
+    <p class="lede">You pay $100.00 for four roommates. Only $30.00 of it is&nbsp;yours.</p>
+    <div class="cta-row"><a class="c-btn c-btn-primary c-btn-lg" href="/split">Split your receipt</a></div>
+    <p class="micro">No account needed.</p>
+  </div>
+</section>
+
+<section class="pg-sec" id="try" aria-labelledby="try-t">
+  <div class="wrap">
+    <header class="sh"><h2 id="try-t">Who had what.</h2></header>
+    <div class="demo-frame uc-wide" id="rm-grid" role="group" aria-label="Try it: who had what on a $100.00 grocery run">
+      <noscript><p class="nojs">Green Basket Market, $100.00: You $30.00, Maya $30.00, Jordan $20.00, Sam $20.00. Adds up to $100.00.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec" id="by-hand" aria-labelledby="hand-t">
+  <div class="wrap">
+    <header class="sh"><h2 id="hand-t">The same split by hand.</h2></header>
+    <ol class="pg-steps">
+      <li><h3>Shared food.</h3><p>Add up what everyone eats and divide by four.</p></li>
+      <li><h3>Your own food.</h3><p>Anything one person asked for goes to that person.</p></li>
+      <li><h3>Tax last.</h3><p>Add it to the taxed items, not to the whole receipt.</p></li>
+    </ol>
+    <div class="tbl tbl-rm gr-tbl" tabindex="0" role="region" aria-label="The $100.00 receipt, by person">
+      <table>
+        <thead><tr><th scope="col">Receipt</th><th scope="col" class="r">You</th><th scope="col" class="r">Maya</th><th scope="col" class="r">Jordan</th><th scope="col" class="r">Sam</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Shared food <span class="money">$48.00</span><small>Nine items, four ways</small></th><td class="r money">$12.00</td><td class="r money">$12.00</td><td class="r money">$12.00</td><td class="r money">$12.00</td></tr>
+          <tr><th scope="row">Avocados, cold brew <span class="money">$10.00</span><small>Just you</small></th><td class="r money">$10.00</td><td class="r money">—</td><td class="r money">—</td><td class="r money">—</td></tr>
+          <tr><th scope="row">Oat milk, kale chips <span class="money">$10.00</span><small>Just Maya</small></th><td class="r money">—</td><td class="r money">$10.00</td><td class="r money">—</td><td class="r money">—</td></tr>
+          <tr><th scope="row">Hand towels <span class="money">$32.00</span><small>$29.63 plus $2.37 tax, four ways</small></th><td class="r money">$8.00</td><td class="r money">$8.00</td><td class="r money">$8.00</td><td class="r money">$8.00</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total <span class="money">$100.00</span></th><td class="r money">$30.00</td><td class="r money">$30.00</td><td class="r money">$20.00</td><td class="r money">$20.00</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec" id="how-it-works" aria-labelledby="how-t">
+  <div class="wrap">
+    <header class="sh"><h2 id="how-t">Or let Trezzit do it.</h2></header>
+    <ol class="pg-steps">
+      <li><h3>Scan the receipt.</h3><p>Each line becomes its own item.</p></li>
+      <li><h3>Tap who had it.</h3><p>Shares add up to the receipt, to the cent.</p></li>
+      <li><h3>Keep your part.</h3><p>With an account, your $30.00 lands in your own spending: $22.00 groceries, $8.00 household.</p></li>
+    </ol>
+    <p class="pg-more">Sharing rent too? <a href="/roommates">Split rent and bills with roommates</a></p>
+  </div>
+</section>
+
+<section class="pg-sec" id="faq" aria-labelledby="faq-t">
+  <div class="wrap">
+    <header class="sh"><h2 id="faq-t">Questions.</h2></header>
+    <div class="faq">
+      <details><summary>Why not split it evenly?</summary><p>You can, but on this receipt that charges Jordan and Sam $5.00 extra each, for food you and Maya ate.</p></details>
+      <details><summary>Who pays the sales tax?</summary><p>Whoever shares the taxed item: here only the towels were taxed, so everyone pays a quarter of the $2.37.</p></details>
+      <details><summary>Do I need an account to split one receipt?</summary><p>No. Scan it, tap who had what and send one link.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="close close-end pg-close" aria-label="Get started">
+  <div class="wrap">
+    <p class="close-h">Pay for what you&nbsp;ate.</p>
+    <div class="cta-row"><a class="c-btn c-btn-primary c-btn-lg ga-desk" href="https://app.trezzit.com/signup">Start your apartment group</a><a class="c-btn c-btn-primary c-btn-lg ga-phone" href="/app" data-get-app="close">Get the app</a></div>
+    <p class="ga-alt ga-phone"><a href="https://app.trezzit.com/signup">Start your apartment group in the browser</a></p>
+    <p class="micro">No bank login.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="/"><img src="/assets/_kit/brand/trezzit-mark.svg" alt="" width="22" height="22"><span>Trezzit</span></a>
+      <nav aria-label="Footer">
+        <div><p class="foot-h">Trezzit</p><ul role="list"><li><a href="/split">Split a bill</a></li><li><a href="/splitwise-alternative">Coming from Splitwise</a></li><li><a href="/mcp">With Claude or ChatGPT</a></li></ul></div>
+        <div><p class="foot-h">Use cases</p><ul role="list"><li><a href="/roommates" aria-current="page">Roommates</a></li><li><a href="/trips">Trips</a></li><li><a href="/recurring">Recurring bills</a></li><li><a href="/track-spending-without-bank">Your own spending</a></li></ul></div>
+        <div><p class="foot-h">App</p><ul role="list"><li><a href="https://app.trezzit.com/signup">Sign up</a></li><li><a href="https://app.trezzit.com/login">Log in</a></li><li><a href="/support">Support</a></li></ul></div>
+        <div><p class="foot-h">Legal</p><ul role="list"><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/your-data">Your data</a></li><li><a href="/delete-account">Delete account</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="ga-foot ga-store"><p class="ga-foot-l">Get the app</p><a class="ga-badge ga-ios" href="https://apps.apple.com/us/app/trezzit-spending-splits/id6828622388" rel="noopener"><img src="/assets/stores/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" loading="lazy" decoding="async"></a><a class="ga-badge ga-android" href="https://play.google.com/store/apps/details?id=com.trezzit.app" rel="noopener"><img src="/assets/stores/google-play-badge.png" alt="Get it on Google Play" width="134" height="40" loading="lazy" decoding="async"></a></div>
+    <p class="foot-legal">Trezzit LLC · <a href="mailto:support@trezzit.com">support@trezzit.com</a> · <a href="https://instagram.com/trezzit_app" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/namany" rel="noopener">LinkedIn</a></p>
+    <p class="foot-legal">Claude, ChatGPT and Splitwise are trademarks of their owners. Trezzit is not affiliated with or endorsed by them.</p>
+  </div>
+</footer>
+</body>
+</html>
