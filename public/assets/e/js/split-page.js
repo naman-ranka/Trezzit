@@ -15,5 +15,5 @@ Promise.all([import('./grid-demo.js'), css('grid')]).then(([m]) => m.mountGrid(g
 const scanEl = document.getElementById('scan-demo');
 Promise.all([import('./scan-demo.js'), css('scan')]).then(([m]) => m.mountScan(scanEl, {
   samples: ['taqueria-sol', 'green-basket'], names: { 'taqueria-sol': 'Dinner', 'green-basket': 'Groceries' }, kinds: false, own: false,
-  cats: false, fromTop: true, threshold: 0.4, splitTarget: '#split-demo',
+  cats: false, fromTop: true, threshold: 0.4, splitTarget: '#split-demo', syncGrid: true,
 }));
