@@ -45,7 +45,7 @@ const checkLI = (c, i, pending) => `<li class="${c.passed ? 'ok' : 'warn'}${pend
  * mountScan(root, { samples, initial, autoplay, splitTarget, compact })
  *  samples: sample ids for the picker; initial: first sample; autoplay: scan when visible;
  *  splitTarget: selector the "Split this receipt" button scrolls to (omit to hide it);
- *  syncGrid: picking another sample also puts it in the tap grid, without scrolling to it.
+ *  syncGrid: the tap grid (a promise of its mount): picking another sample also puts it there, without scrolling.
  */
 export function mountScan(root, opts = {}) {
   // one mount per frame: a second call would rewrite the markup under a running scan
@@ -537,7 +537,7 @@ export function mountScan(root, opts = {}) {
   // the grid follows the tab; picking the receipt it already shows leaves the visitor's own taps alone
   let inGrid = opts.initial || ids[0];
   const syncGrid = async (id) => {
-    const { raw, bill } = await sampleBill(id);
+    const [{ raw, bill }] = await Promise.all([sampleBill(id), opts.syncGrid]);
     if (id === inGrid || root.querySelector('.pick[aria-pressed="true"]')?.dataset.id !== id) return;
     inGrid = id;
     bus.emit('receipt', { source: 'sample', sampleId: id, raw, bill });
