@@ -59,30 +59,33 @@ async function buildScripts() {
       chip: 'Split a receipt', short: 'Split receipt',
       steps: [
         // one prompt at every width: the draft's figures need all four of these assignments
-        { t: 'user', attach: { id: 'green-basket', label: 'receipt.jpg' }, text: 'Split with my roommates. Oat milk and kale chips are Maya’s; avocados and cold brew are mine.' },
+        { t: 'user', attach: { id: 'green-basket', label: 'receipt.jpg' }, text: 'Draft a split with my roommates. Oat milk and kale chips are Maya’s; avocados and cold brew are mine.' },
         { t: 'tool', name: 'Read and draft the bill' },
         { t: 'card', html: splitCard(false) },
         { t: 'ai', text: 'Save it to Apartment 3B?' },
         { t: 'user', text: 'Save it.', wait: 900 },
         { t: 'tool', name: 'Save the bill' },
         // every width shows the whole consent beat: the draft, the question, your yes, then the save
-        { t: 'ai', html: `Saved. Maya, Jordan and Sam owe you <b class="money">${money(owed)}</b>.` },
+        { t: 'ai', html: `Saved. You spent <b class="money">${money(r.people.you.cents)}</b>, and you’re owed <b class="money">${money(owed)}</b>.` },
         // the proof behind "you see everything it adds": the row the app's activity feed shows
         { t: 'act', html: '<span class="act-ai">Added by your AI</span>' },
       ],
     },
     groceries: {
-      chip: 'Grocery spending', short: 'Groceries',
+      chip: 'Add, then ask', short: 'Add, then ask',
       steps: [
-        { t: 'user', text: 'What did I actually spend on groceries in October?' },
+        { t: 'user', text: `Lunch at ${AI_ENTRY.title}, ${money(AI_ENTRY.totalCents)}.` },
+        { t: 'card', html: `<div class="tc"><div class="tc-h"><span class="tc-k">${icon.check} Saved</span><span>Just you</span></div><p class="tc-t">${esc(AI_ENTRY.title)} <b class="money">${money(AI_ENTRY.totalCents)}</b></p></div>` },
+        { t: 'user', text: 'What did I actually spend on groceries in October?', wait: 900 },
         { t: 'tool', name: 'Read your expenses', wide: true },
         { t: 'tool', name: 'Add up your share' },
         { t: 'card', html: `<div class="tc">
           <div class="tc-h"><span class="tc-k"><i class="dot" style="--c:${CATEGORIES.groceries.color}"></i>Groceries · October</span><span>${grocLines.length} receipts</span></div>
           <p class="tc-t big money">${money(groc)}</p>
-          <ul class="tc-rows" role="list">${grocLines.map(({ e, c, n }) => `<li><span><b>${esc(e.title)}</b><small>${e.date} · ${e.kind === 'personal' ? 'just you' : esc(e.group)}</small></span><span class="r"><b class="money">${money(c)}</b>${e.kind === 'personal' ? `<small>${n} grocery item${n === 1 ? '' : 's'}</small>` : e.totalCents !== c ? `<small class="money">of ${money(e.totalCents)}</small>` : ''}</span></li>`).join('')}</ul>
+          <ul class="tc-rows" role="list">${grocLines.map(({ e, c, n }) => `<li><span><b>${esc(e.title)}</b><small>${e.date} · ${e.kind === 'personal' ? 'just you' : esc(e.group)}</small></span><span class="r"><b class="money">${money(c)}</b><small>${n} grocery item${n === 1 ? '' : 's'}</small></span></li>`).join('')}</ul>
         </div>` },
-        { t: 'ai', html: `<b class="money">${money(groc)}</b>, just your share of each receipt.` },
+        // what was paid against what you spent: the card above has your own part
+        { t: 'ai', html: `You paid <b class="money">${money(grocLines.reduce((a, x) => a + x.e.totalCents, 0))}</b> for both.` },
       ],
     },
   };
