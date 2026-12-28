@@ -405,6 +405,11 @@ a.nobank:hover { color: var(--ink); text-decoration: underline; text-underline-o
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .pg-legal .doc a.c-btn-quiet { border-color: var(--line-4); }
 }
+/* phones, where the name shares its row with four people's dots: no room for a quantity beside it (/split, /trips
+   and the home page give the name its own line, so they keep it) */
+@media (max-width: 479px) {
+  #rm-grid.tg .tg-nm > small, #sw-grid.tg .tg-nm > small { display: none; }
+}
 /* the grid at 320-379 (every page): no category dot in the rows, so the names keep a 66px column ("Cold brew",
    "Shared ×9" on one line); the four people columns take what is left, up to 58px (at least 8px between totals) */
 @media (max-width: 379px) {

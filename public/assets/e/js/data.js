@@ -25,7 +25,7 @@ export { SAMPLES, getSample };
 /** Per-sample presentation used by the scan picker and split demo. */
 export const SAMPLE_META = {
   'green-basket': { label: 'Green Basket Market', short: 'Groceries', kind: 'Shared groceries', group: 'Apartment 3B', featured: [13, 9, 11] },
-  'taqueria-sol': { label: 'Taqueria Sol', short: 'Taqueria Sol', kind: 'Dinner for three', group: 'Weekend at the lake', featured: [0, 1, 3] },
+  'taqueria-sol': { label: 'Taqueria Sol', short: 'Taqueria Sol', kind: 'Dinner for three', group: 'Weekend at the lake', others: 'Friends', featured: [0, 1, 3] },
   'corner-pharmacy': { label: 'Corner Pharmacy', short: 'Pharmacy', kind: 'Just yours', group: 'Personal', featured: null },
   'monthly-rent': { label: 'Monthly rent', short: 'Rent', kind: 'Every month', group: 'Apartment 3B', featured: null, payer: 'maya' },
 };

@@ -9,7 +9,7 @@
  * "Receipt" opens the paper receipt the split came from (a native <dialog>). */
 import { billFromScan, splitBill, toCents } from '../../_kit/split-engine.js';
 import { receiptHTML, ensureReceiptStyles } from '../../_kit/receipts.js';
-import { PEOPLE, CATEGORIES, getSample, sampleBill } from './data.js';
+import { PEOPLE, CATEGORIES, SAMPLE_META, getSample, sampleBill } from './data.js';
 import { esc, money, itemName, storeName, icon, bus, reduced, onVisible, YOU_GLYPH, css } from './util.js';
 
 const ROOMIES = ['you', 'maya', 'jordan', 'sam'];
@@ -36,7 +36,7 @@ function modelFrom(result) {
     const def = sample?.lines?.[i] || {};
     const extra = it.isExtraCharge;
     return {
-      index: i, name: it.name, pretty: itemName(it.name),
+      index: i, name: it.name, pretty: itemName(it.name), qty: Number.isInteger(+it.quantity) && +it.quantity > 1 ? +it.quantity : 0,
       taxCents: toCents(it.taxAmount), category: def.category || sample?.tipCategory || 'other',
       split: def.split ? clone(def.split) : (extra ? null : { type: 'equal', people: people.slice() }), extra,
     };
@@ -81,7 +81,7 @@ export async function mountGrid(root, opts = {}) {
     const dots = (label) => people.map((p) => `<span class="tg-dc" role="gridcell"><button type="button" class="tg-dot" data-p="${p}" aria-label="${esc(label)}: ${esc(PEOPLE[p].name)}" aria-pressed="false" tabindex="-1" style="--c:${PEOPLE[p].color}"><i></i></button></span>`).join('');
     const catDot = (l) => `<i class="tg-cat" style="--c:${(CATEGORIES[l.category] || CATEGORIES.other).color}" title="${esc((CATEGORIES[l.category] || CATEGORIES.other).label)}"></i>`;
     const row = (l, sub) => `<div class="tg-row${sub ? ' tg-sub-row' : ''}" role="row" data-lines="${l.index}">
-        <span class="tg-nm" role="rowheader">${sub ? '' : catDot(l)}${nameHTML(l.pretty)}</span>
+        <span class="tg-nm" role="rowheader">${sub ? '' : catDot(l)}${nameHTML(l.pretty)}${l.qty ? `<small>×${l.qty}</small>` : ''}</span>
         <span class="tg-pr money" role="gridcell" data-i="${l.index}"></span>${l.extra ? `<span class="tg-dc tg-prop" role="gridcell"><span class="visually-hidden">By what each ordered</span></span>` : dots(l.pretty)}</div>`;
     root.innerHTML = `
       <div class="tg-top">
@@ -116,7 +116,7 @@ export async function mountGrid(root, opts = {}) {
         <p class="tg-why" aria-hidden="true"></p>
         <button type="button" class="tg-reset" aria-label="Reset the split">Reset</button>
       </div>
-      ${opts.summary ? `<p class="tg-sum"><span>You spent <b class="money" data-sum-you></b></span><span class="tg-sum-dot" aria-hidden="true">·</span>${opts.summaryHref ? `<a href="${esc(opts.summaryHref)}">` : '<span>'}Roommates owe you <b class="money" data-sum-owed></b>${opts.summaryHref ? ' <span aria-hidden="true">→</span></a>' : '</span>'}</p>` : ''}
+      ${opts.summary ? `<p class="tg-sum"><span>You spent <b class="money" data-sum-you></b></span><span class="tg-sum-dot" aria-hidden="true">·</span>${opts.summaryHref ? `<a href="${esc(opts.summaryHref)}">` : '<span>'}${SAMPLE_META[m.id]?.others || 'Roommates'} owe you <b class="money" data-sum-owed></b>${opts.summaryHref ? ' <span aria-hidden="true">→</span></a>' : '</span>'}</p>` : ''}
       ${opts.note ? `<p class="tg-note">${opts.noteHref ? `<a href="${esc(opts.noteHref)}">${esc(opts.note)} <span aria-hidden="true">→</span></a>` : esc(opts.note)}</p>` : ''}
       <p class="visually-hidden" aria-live="polite" data-say></p>
       <dialog class="tg-dlg" aria-label="${esc(m.merchant)} receipt"><div class="tg-dlg-in"><button type="button" class="tg-x" aria-label="Close">×</button><div class="tg-paper">${receiptHTML(m.raw, { sample: m.sample, shadow: false }).replace(/<p>ITEMS \d+<\/p>\s*/, '')}</div></div></dialog>`;
@@ -150,9 +150,9 @@ export async function mountGrid(root, opts = {}) {
     });
     $$('.tg-sub[hidden] .tg-dot').forEach((b) => { b.tabIndex = -1; });
     const how = root.querySelector('[data-tip-how]');
-    if (how) how.innerHTML = tipMode === 'equal' ? 'Equally' : '<span class="visually-hidden">By what each ordered</span>';
+    if (how) how.textContent = tipMode === 'equal' ? 'Equally' : 'In proportion';
     foot();
-    // one line under the grid: what you spent and what your roommates owe you (you paid the receipt)
+    // one line under the grid: what you spent and what the others owe you (you paid the receipt)
     const sy = root.querySelector('[data-sum-you]');
     if (sy) { const you = res.people.you?.cents || 0; sy.textContent = money(you); root.querySelector('[data-sum-owed]').textContent = money(m.totalCents - you); }
     $('.tg-reset').classList.toggle('is-off', !edited);

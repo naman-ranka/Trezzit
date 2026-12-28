@@ -44,7 +44,8 @@ const checkLI = (c, i, pending) => `<li class="${c.passed ? 'ok' : 'warn'}${pend
 /**
  * mountScan(root, { samples, initial, autoplay, splitTarget, compact })
  *  samples: sample ids for the picker; initial: first sample; autoplay: scan when visible;
- *  splitTarget: selector the "Split this receipt" button scrolls to (omit to hide it).
+ *  splitTarget: selector the "Split this receipt" button scrolls to (omit to hide it);
+ *  syncGrid: the tap grid (a promise of its mount): picking another sample also puts it there, without scrolling.
  */
 export function mountScan(root, opts = {}) {
   // one mount per frame: a second call would rewrite the markup under a running scan
@@ -254,8 +255,10 @@ export function mountScan(root, opts = {}) {
     const readC = bill.items.reduce((a, it) => a + toCents(it.amount), 0) + toCents(bill.tax) + tipC - Math.round((bill.discountAmount || 0) * 100);
     const rest = readC - shownC;
     restEl.hidden = rest <= 0;
-    const extra = toCents(bill.tax) > 0 ? 'tax' : toCents(bill.tip) > 0 ? 'tip' : '';
-    restEl.firstChild.textContent = n ? `+ ${n} more item${n === 1 ? '' : 's'}${extra ? ` and ${extra}` : ''}` : extra.replace(/^./, (c) => c.toUpperCase()) || 'Other';
+    // every amount in the figure is named: "+ 1 more item, tax and tip"
+    const names = [toCents(bill.tax) > 0 && 'tax', tipC > 0 && 'tip'].filter(Boolean);
+    const extra = names.join(' and ');
+    restEl.firstChild.textContent = n ? `+ ${n} more item${n === 1 ? '' : 's'}${extra ? `${names.length > 1 ? ',' : ' and'} ${extra}` : ''}` : extra.replace(/^./, (c) => c.toUpperCase()) || 'Other';
     restEl.querySelector('.money').textContent = money(rest, bill.currency || 'USD');
   }
   // while the beam reads, the list shows the last lines read (a window that follows the beam), so the list
@@ -530,7 +533,15 @@ export function mountScan(root, opts = {}) {
     return `<b>${esc(storeName(s.title))}</b><span>${esc(prettyDate(s.dateTimeOfPurchase))}${n && opts.count ? ` · ${n} items` : ''}</span>`;
   }
 
-  root.querySelectorAll('.pick[data-id]').forEach((b) => b.addEventListener('click', () => { closeConsent(); run(b.dataset.id); }));
+  root.querySelectorAll('.pick[data-id]').forEach((b) => b.addEventListener('click', () => { closeConsent(); run(b.dataset.id); if (opts.syncGrid) syncGrid(b.dataset.id); }));
+  // the grid follows the tab; picking the receipt it already shows leaves the visitor's own taps alone
+  let inGrid = opts.initial || ids[0];
+  const syncGrid = async (id) => {
+    const [{ raw, bill }] = await Promise.all([sampleBill(id), opts.syncGrid]);
+    if (id === inGrid || root.querySelector('.pick[aria-pressed="true"]')?.dataset.id !== id) return;
+    inGrid = id;
+    bus.emit('receipt', { source: 'sample', sampleId: id, raw, bill });
+  };
   // the receipt is the control: the replay button, or a tap on the paper itself, reads it again
   // After the visitor's own photo there is nothing to replay: a tap on their receipt leaves it alone, and the
   // replay button asks for another photo rather than swapping in a sample (which reads as losing their scan).
@@ -585,6 +596,7 @@ export function mountScan(root, opts = {}) {
     if (!last || splitBtn.getAttribute('aria-disabled') === 'true') return;
     // your own photo goes to the app's /split, scan and all (same tab: one place to be, Back returns here)
     if (last.source === 'live' && last.handoff) { location.assign(last.handoff); return; }
+    inGrid = last.sampleId;
     bus.emit('receipt', last);
     const target = document.querySelector(opts.splitTarget);
     target?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });

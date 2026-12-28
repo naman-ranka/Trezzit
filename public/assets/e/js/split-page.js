@@ -9,11 +9,11 @@ initPage();
 document.querySelectorAll('a[data-app-split]').forEach((a) => { a.href = `${APP}/split`; });
 
 const gridEl = document.getElementById('split-demo');
-Promise.all([import('./grid-demo.js'), css('grid')]).then(([m]) => m.mountGrid(gridEl, {
+const grid = Promise.all([import('./grid-demo.js'), css('grid')]).then(([m]) => m.mountGrid(gridEl, {
   sampleId: 'taqueria-sol', listen: true, summary: true, tipToggle: true,
 }));
 const scanEl = document.getElementById('scan-demo');
 Promise.all([import('./scan-demo.js'), css('scan')]).then(([m]) => m.mountScan(scanEl, {
   samples: ['taqueria-sol', 'green-basket'], names: { 'taqueria-sol': 'Dinner', 'green-basket': 'Groceries' }, kinds: false, own: false,
-  cats: false, fromTop: true, threshold: 0.4, splitTarget: '#split-demo',
+  cats: false, fromTop: true, threshold: 0.4, splitTarget: '#split-demo', syncGrid: grid,
 }));
