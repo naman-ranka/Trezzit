@@ -141,6 +141,7 @@
 .pg-uc .pg-sec:first-of-type { padding-top: clamp(24px, 4vw, 56px); }
 .pg-uc .demo-frame.uc-wide { margin-inline: 0; max-width: 760px; }
 .pg-uc .tbl + .prose, .pg-uc .pg-steps + .prose { margin-top: clamp(20px, 2.4vw, 28px); }
+.pg-gr .pg-steps + .tbl { margin-top: clamp(20px, 2.4vw, 28px); }
 /* a worked example's line names carry their amount and, under it, how the line is split */
 .tbl th small { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; font-size: var(--t-xs); }
 .tbl th .money { white-space: nowrap; }
